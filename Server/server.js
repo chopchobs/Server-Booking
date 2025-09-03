@@ -6,7 +6,7 @@ const app = express();
 //----- Middle Ware ----
 app.use(cors());                    // ✅ เปิด CORS
 app.use(express.json());            // ✅ parse JSON body อ่านนามสกุล JSON
-//app.use(morgan('dev'));           // ✅ log request
+app.use(morgan('dev'));             // ✅ log request, IP:address
 
 
 const campingRoute = require('./routes/camping');   // ✅ นำเข้า routing module
