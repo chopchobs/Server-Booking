@@ -1,51 +1,38 @@
 const express = require('express');
 const router = express.Router();
+const {listCamping,readCamping,
+    createCamping,updateCamping,
+    deleteCamping} = require('../controllers/camping');
+const {authCheck} =require('../middlewares/auth')
 
-// Method - GET,POST,PUT,PATCH,DELETE ✅
+// ✅-Method-✅ : 1️⃣GET, 2️⃣POST, 3️⃣PUT, 4️⃣PATCH, 5️⃣DELETE
+//@ENDPOINT http://localhost:4000/api/camping
+//@METHOD   1️⃣GET (list camping, ค้นหาสินค้า) 
+//@ACCESS   Public
+router.get('/camping',authCheck,listCamping);
+
+//@ENDPOINT http://localhost:4000/api/camping/1
+//@METHOD   2️⃣GET (read camping เข้าไปหาสินค้าใน)
+//@ACCESS   Public
+router.get('/camping/:id',authCheck,readCamping);
 
 //@ENDPOINT http://localhost:4000/api/camping
-//@METHOD   GET (list camping, ค้นหาสินค้า)
-//@ACCESS   Public
-router.get('/camping', (req, res) => { //req รับค่า id, res ส่งค่ากลับ
-    // code body
-    res.send('Camping GET Request');
-});
+//@METHOD   3️⃣POST ( create Camping)
+//@ACCESS   Private
+router.post('/camping',authCheck,createCamping);
 
 //@ENDPOINT http://localhost:4000/api/camping/1
-//@METHOD   GET (read camping เข้าไปหาสินค้าใน)
-//@ACCESS   Public
-router.get('/camping/:id', (req, res) => { 
-    // code body
-    console.log(req.params.id); 
-    res.send('Camping GET Request');
-});
-
-//@ENDPOINT http://localhost:4000/api/camping
-//@METHOD   POST ( create Camping)
+//@METHOD   4️⃣PUT (Update Camping)
 //@ACCESS   Private
-router.post('/camping',(req, res) => { //req รับค่า id, res ส่งค่ากลับ
-    // code body
-    const { title, price } = req.body;
-    console.log(price);              //ต้องใช้ express.json() ด้วย
-    console.log(title);
-    res.send('Camping POST Request');
-});
+router.put('/camping/:id',authCheck,updateCamping);
 
 //@ENDPOINT http://localhost:4000/api/camping/1
-//@METHOD   PUT (edit Camping)
+//@METHOD   5️⃣DELETE (delete Camping)
 //@ACCESS   Private
-router.put('/camping/:id', (req, res) => { //req รับค่า id, res ส่งค่ากลับ
-    // code body
-    console.log(req.params.id); 
-    res.send('Camping PUT Request');
-});
+router.delete('/camping/:id',authCheck,deleteCamping);
 
-//@ENDPOINT http://localhost:4000/api/camping/1
-//@METHOD   Delete (delete Camping)
-//@ACCESS   Private
-router.delete('/camping/:id', (req, res) => { //req รับค่า id, res ส่งค่ากลับ
-    // code body
-    res.send('Camping DELETE Request');
-});
 
+
+
+//export router
 module.exports = router;
